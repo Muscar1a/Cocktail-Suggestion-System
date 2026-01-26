@@ -1,24 +1,24 @@
 # 🍹 AI-Powered Cocktail Suggestion System
 
-Một hệ thống gợi ý cocktail thông minh sử dụng AI và Vector Similarity Search để tìm ra những cocktail phù hợp nhất với sở thích của bạn.
+An intelligent cocktail recommendation system using AI and Vector Similarity Search to find the cocktails that best match your preferences.
 
-## ✨ Tính năng chính
+## ✨ Key Features
 
-- **🔍 Tìm kiếm theo tên**: Tìm cocktail theo tên hoặc một phần tên
-- **🥃 Tìm kiếm theo thành phần**: Nhập các nguyên liệu bạn có để tìm cocktail phù hợp
-- **🎭 Tìm kiếm theo phong cách**: Tìm cocktail theo mood/style (ngọt, chua, mạnh, nhẹ, v.v.)
-- **🎉 Tìm kiếm theo dịp**: Cocktail phù hợp cho từng dịp đặc biệt
-- **🎲 Gợi ý hỗn hợp**: Kết hợp nhiều tiêu chí tìm kiếm
-- **📂 Duyệt theo danh mục**: Xem cocktail theo từng loại
-- **🎰 Khám phá ngẫu nhiên**: Để AI gợi ý những cocktail bất ngờ
+- **🔍 Search by Name**: Find cocktails by name or partial name
+- **🥃 Search by Ingredients**: Enter the ingredients you have to find matching cocktails
+- **🎭 Search by Style**: Find cocktails by mood/style (sweet, sour, strong, light, etc.)
+- **🎉 Search by Occasion**: Cocktails suitable for special occasions
+- **🎲 Mixed Suggestions**: Combine multiple search criteria
+- **📂 Browse by Category**: View cocktails by type
+- **🎰 Random Discovery**: Let AI suggest unexpected cocktails
 
-## 🏗️ Kiến trúc hệ thống
+## 🏗️ System Architecture
 
 ```
 📁 Cocktail Suggestion System/
 ├── 🐍 app.py                 # Streamlit web interface
 ├── 🤖 recommender.py         # AI recommendation engine
-├── 📊 data_process.py        # Data processing và embedding generation
+├── 📊 data_process.py        # Data processing and embedding generation
 ├── 🗄️  database_setup.py     # PostgreSQL + pgvector setup
 ├── 🐳 docker-compose.yml     # Container orchestration
 ├── 📋 requirements.txt       # Python dependencies
@@ -26,11 +26,11 @@ Một hệ thống gợi ý cocktail thông minh sử dụng AI và Vector Simil
     └── 🍸 cocktails.csv      # Cocktail dataset
 ```
 
-## 🛠️ Công nghệ sử dụng
+## 🛠️ Technologies Used
 
 - **Frontend**: Streamlit
 - **Backend**: Python, Flask-style architecture
-- **Database**: PostgreSQL với pgvector extension
+- **Database**: PostgreSQL with pgvector extension
 - **AI/ML**: 
   - Sentence Transformers (all-MiniLM-L6-v2)
   - Vector similarity search
@@ -38,9 +38,9 @@ Một hệ thống gợi ý cocktail thông minh sử dụng AI và Vector Simil
 - **Containerization**: Docker & Docker Compose
 - **Data Processing**: Pandas, NumPy
 
-## 🚀 Cài đặt và chạy
+## 🚀 Installation and Setup
 
-### Phương pháp 1: Sử dụng Docker (Khuyến nghị)
+### Method 1: Using Docker (Recommended)
 
 1. **Clone repository**:
 ```bash
@@ -48,36 +48,36 @@ git clone <repository-url>
 cd "Cocktail Suggestion System"
 ```
 
-2. **Chuẩn bị dữ liệu**:
-   - Tải dataset cocktails từ [Kaggle](https://www.kaggle.com/datasets/aadyasingh55/cocktails/data)
-   - Đặt file `cocktails.csv` vào thư mục `data/`
+2. **Prepare data**:
+   - Download the cocktails dataset from [Kaggle](https://www.kaggle.com/datasets/aadyasingh55/cocktails/data)
+   - Place the `cocktails.csv` file in the `data/` folder
 
-3. **Chạy với Docker Compose**:
+3. **Run with Docker Compose**:
 ```bash
 docker-compose up --build -d
 
-# Set up the database (chỉ lần đầu)
+# Set up the database (first time only)
 docker-compose exec cocktail-app python database_setup.py
 docker-compose exec cocktail-app python data_process.py
 ```
 
-4. **Truy cập ứng dụng**:
-   - Mở trình duyệt và truy cập: http://localhost:8501
+4. **Access the application**:
+   - Open your browser and navigate to: http://localhost:8501
 
-### Phương pháp 2: Cài đặt local
+### Method 2: Local Installation
 
-1. **Cài đặt dependencies**:
+1. **Install dependencies**:
 ```bash
 pip install -r requirements.txt
 ```
 
-2. **Cài đặt PostgreSQL và pgvector**:
-   - Cài đặt PostgreSQL
-   - Cài đặt pgvector extension
+2. **Install PostgreSQL and pgvector**:
+   - Install PostgreSQL
+   - Install pgvector extension
 
-3. **Cấu hình environment variables**:
+3. **Configure environment variables**:
 ```bash
-# Tạo file .env
+# Create .env file
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=cocktails_db
@@ -86,63 +86,63 @@ DB_PASSWORD=your_password
 MODEL_NAME=all-MiniLM-L6-v2
 ```
 
-4. **Khởi tạo database**:
+4. **Initialize database**:
 ```bash
 python database_setup.py
 ```
 
-5. **Xử lý và import dữ liệu**:
+5. **Process and import data**:
 ```bash
 python data_process.py
 ```
 
-6. **Chạy ứng dụng**:
+6. **Run the application**:
 ```bash
 streamlit run app.py
 ```
 
-## 📊 Cách hoạt động
+## 📊 How It Works
 
-### 1. Xử lý dữ liệu (data_process.py)
-- Đọc dữ liệu cocktail từ CSV
-- Làm sạch và chuẩn hóa dữ liệu
-- Tạo text embeddings cho mỗi cocktail bằng Sentence Transformers
-- Lưu trữ vào PostgreSQL với pgvector
+### 1. Data Processing (data_process.py)
+- Read cocktail data from CSV
+- Clean and normalize data
+- Generate text embeddings for each cocktail using Sentence Transformers
+- Store in PostgreSQL with pgvector
 
 ### 2. AI Recommendation Engine (recommender.py)
-- Sử dụng model `all-MiniLM-L6-v2` để tạo embeddings
-- Vector similarity search với pgvector
-- Cosine similarity để tính độ tương đồng
-- Hỗ trợ nhiều phương thức tìm kiếm khác nhau
+- Use `all-MiniLM-L6-v2` model to create embeddings
+- Vector similarity search with pgvector
+- Cosine similarity to calculate similarity scores
+- Support multiple search methods
 
 ### 3. Web Interface (app.py)
-- Streamlit interface thân thiện
+- User-friendly Streamlit interface
 - Multiple search modes
 - Real-time recommendations
 - Responsive design
 
-## 🎯 Hướng dẫn sử dụng
+## 🎯 Usage Guide
 
-### 1. Tìm kiếm theo tên
-- Nhập tên cocktail (có thể là một phần tên)
-- Hệ thống sẽ tìm các cocktail có tên tương tự
+### 1. Search by Name
+- Enter a cocktail name (can be partial)
+- The system will find cocktails with similar names
 
-### 2. Tìm kiếm theo thành phần
-- Chọn từ danh sách nguyên liệu phổ biến
-- Hoặc nhập nguyên liệu tự do
-- AI sẽ tìm cocktail chứa các nguyên liệu đó
+### 2. Search by Ingredients
+- Select from the list of popular ingredients
+- Or enter ingredients freely
+- AI will find cocktails containing those ingredients
 
-### 3. Tìm kiếm theo phong cách
-- Chọn phong cách: ngọt, chua, mạnh, nhẹ, fruity, v.v.
-- Hệ thống tìm cocktail phù hợp với phong cách
+### 3. Search by Style
+- Choose a style: sweet, sour, strong, light, fruity, etc.
+- The system finds cocktails matching the style
 
-### 4. Các chế độ khác
-- **Theo dịp**: party, date night, summer, v.v.
-- **Hỗn hợp**: Kết hợp nhiều tiêu chí
-- **Theo danh mục**: Ordinary Drink, Cocktail, Shot, v.v.
-- **Ngẫu nhiên**: Khám phá cocktail mới
+### 4. Other Modes
+- **By Occasion**: party, date night, summer, etc.
+- **Mixed**: Combine multiple criteria
+- **By Category**: Ordinary Drink, Cocktail, Shot, etc.
+- **Random**: Discover new cocktails
 
-## 🔧 Cấu hình
+## 🔧 Configuration
 
 ### Environment Variables
 ```bash
@@ -182,25 +182,25 @@ CREATE TABLE cocktails (
 
 ## 🐛 Troubleshooting
 
-### Lỗi thường gặp:
+### Common Errors:
 
 1. **Database connection error**:
-   - Kiểm tra PostgreSQL đã chạy
-   - Xác nhận thông tin đăng nhập
-   - Đảm bảo pgvector extension đã cài đặt
+   - Check if PostgreSQL is running
+   - Verify login credentials
+   - Ensure pgvector extension is installed
 
 2. **Model loading error**:
-   - Kiểm tra kết nối internet (để tải model lần đầu)
-   - Đảm bảo đủ RAM (tối thiểu 2GB)
+   - Check internet connection (for first-time model download)
+   - Ensure sufficient RAM (minimum 2GB)
 
 3. **No results found**:
-   - Kiểm tra dữ liệu đã được import chưa
-   - Thử giảm threshold similarity
-   - Kiểm tra embeddings đã được tạo đúng chưa
+   - Check if data has been imported
+   - Try lowering the similarity threshold
+   - Verify embeddings have been generated correctly
 
-## 🔮 Tính năng tương lai
+## 🔮 Future Features
 
-- [ ] Thêm ảnh cocktail
+- [ ] Add cocktail images
 - [ ] User rating system
 - [ ] Cocktail creation wizard
 - [ ] Nutrition information
@@ -213,9 +213,9 @@ CREATE TABLE cocktails (
 
 ## 🙏 Acknowledgments
 
-- Dataset từ [Kaggle Cocktails Dataset](https://www.kaggle.com/datasets/aadyasingh55/cocktails/data)
+- Dataset from [Kaggle Cocktails Dataset](https://www.kaggle.com/datasets/aadyasingh55/cocktails/data)
 - Sentence Transformers library
-- pgvector extension cho PostgreSQL
+- pgvector extension for PostgreSQL
 - Streamlit framework
 
 ---
